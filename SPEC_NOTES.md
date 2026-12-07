@@ -88,3 +88,23 @@ Met while checking the new cases. None changes a result.
     model it. For information.
 13. **The credit paragraph** says spends 32 to 42 and the invalid addresses "have not yet been checked
     independently". They now have (`RESULTS-7ae644d.md`).
+
+## After PR #8 (merge `3ff771f`, 2026-12-07)
+
+Notes 9, 10, 11 and 13 are closed by PR #8; everything was checked again (`RESULTS-3ff771f.md`) and nothing disagrees
+with the file.
+
+* **9** closed both ways: the text says the verdict is for the input at `input_index`, and input 0 of spends 21 and
+  42 now carries a valid signature. In every multi-input spend of the file every other input is valid, so a validator
+  that checks whole transactions reaches the tested rule.
+* **10** closed: spends 43 to 45 sign 0x04, 0x80 and 0x84 over the SigMsg that carries the byte. Each verifies over
+  that message and fails only at rule 7.2. The older form (14, 35, 36) stays in the file, and the two forms are
+  complementary: the older one catches a validator that ignores the byte, the new one a validator that commits the
+  byte without checking it against the list.
+* **11** closed: rule 7.1 states the order (stack shape, then public key length), which is the order this checker
+  always used.
+* **12** (P2SH-wrapped witness v3) stays a note, by the author's choice: the vectors are per input and a P2SH-wrapped
+  program is not validated under these rules at all. Agreed.
+* **13** closed: the credit paragraph records the check of `7ae644d`.
+
+No new notes.

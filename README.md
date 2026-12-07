@@ -86,6 +86,33 @@ curl -L -o reference/bip39-vectors-jp.json https://raw.githubusercontent.com/bip
 
 Results: `results/results-7ae644d.json`; report `RESULTS-7ae644d.md`; notes for the author in `SPEC_NOTES.md`.
 
+### After PR #8 (merge `3ff771f`, 2026-12-07)
+
+Notes 9 to 11 and 13 led to [Zaenus/btc-safe#8](https://github.com/Zaenus/btc-safe/pull/8): input 0 of spends 21 and
+42 now carries a valid signature and the text says the verdict is for `input_index`; spends 43 to 45 sign the
+undefined hash types 0x04, 0x80 and 0x84 over the SigMsg that carries the byte; rule 7.1 states its order. Copies of
+the text and the vectors at that commit are in `upstream/3ff771f/`.
+
+```
+python -I check_3ff771f.py
+```
+
+refuses to run unless the vector file has SHA-256 `32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e`.
+It then:
+
+* shows exactly what differs from the `7ae644d` file (only spends 21 and 42, only input 0's witness, same txid, the
+  tested input untouched; three spends added);
+* runs all 46 spends through the same validator and libraries;
+* checks that 43 to 45 are what they say: the signature verifies over BIP-341's SigMsg evaluated with the undefined
+  byte and not over the SIGHASH_ALL message, and every rule before 7.2 passes, so a validator without the list of
+  allowed types would accept them. The older form (14, 35, 36) is shown beside them: together the two forms catch a
+  validator that ignores the byte and one that commits it without checking it;
+* checks that input 0 of spends 21 and 42 is valid by itself, and that in every multi-input spend of the file every
+  other input is valid, as the text now says;
+* runs every `7ae644d` check again on the new file and compares each with the recorded result.
+
+Results: `results/results-3ff771f.json`; report `RESULTS-3ff771f.md`.
+
 ## Limits
 
 * Only the input named by each vector's `input_index` is validated, as the file intends. `RESULTS-7ae644d.md` lists

@@ -1,0 +1,2266 @@
+{
+ "vectors": "Zaenus/btc-safe docs/bip/0001-test-vectors.json @ 3ff771f56af93646367a09986b216e646e960c77",
+ "vectors_sha256": "32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e",
+ "changes": {
+  "sections_identical": {
+   "title": true,
+   "generator": true,
+   "notes": true,
+   "constants": true,
+   "keys": true,
+   "derivation": true,
+   "sighash": true,
+   "invalid_addresses": true
+  },
+  "new_top_level": [],
+  "spends_before": 43,
+  "spends_now": 46,
+  "changed_old_spends": [
+   21,
+   42
+  ],
+  "detail": {
+   "21": {
+    "json_keys_changed": [
+     "tx"
+    ],
+    "fields_that_differ": [
+     "in0.witness.n",
+     "in0.witness[0]",
+     "in0.witness[1]"
+    ],
+    "txid_unchanged": true,
+    "tested_input_witness_unchanged": true,
+    "verdict_fields_unchanged": true
+   },
+   "42": {
+    "json_keys_changed": [
+     "tx"
+    ],
+    "fields_that_differ": [
+     "in0.witness.n",
+     "in0.witness[0]",
+     "in0.witness[1]"
+    ],
+    "txid_unchanged": true,
+    "tested_input_witness_unchanged": true,
+    "verdict_fields_unchanged": true
+   }
+  }
+ },
+ "spends": [
+  {
+   "i": 0,
+   "description": "valid: SIGHASH_DEFAULT (3309-byte signature)",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 1,
+   "description": "valid: explicit SIGHASH_ALL (3310-byte signature)",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x01)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 2,
+   "description": "valid: SIGHASH_DEFAULT, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 3,
+   "description": "valid: SIGHASH_ALL, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x01)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 4,
+   "description": "valid: SIGHASH_NONE, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x02)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 5,
+   "description": "valid: SIGHASH_SINGLE, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x03)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 6,
+   "description": "valid: SIGHASH_ALL|ANYONECANPAY, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x81)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 7,
+   "description": "valid: SIGHASH_NONE|ANYONECANPAY, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x82)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 8,
+   "description": "valid: SIGHASH_SINGLE|ANYONECANPAY, input 0 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x83)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 9,
+   "description": "valid: SIGHASH_NONE, input 1 of 2",
+   "file": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": true,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x02)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 10,
+   "description": "valid but non-standard: annex present (committed in the sighash)",
+   "file": {
+    "valid": true,
+    "standard": false,
+    "upgradable": false,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": false,
+    "upgradable": false,
+    "rule": "ok",
+    "reason": "rule 7.4: signature valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:annex removed",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "ok:accept"
+   ],
+   "ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 11,
+   "description": "invalid: annex differs from the one signed",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:annex removed",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 12,
+   "description": "invalid: signature made with the message-signing context",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 13,
+   "description": "invalid: explicit hash type byte 0x00",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x00"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 14,
+   "description": "invalid: undefined hash type 0x04",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x04"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 15,
+   "description": "invalid: valid signature by a key that does not match the commitment",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "key blob does not match the output commitment"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "5b",
+    "reason": "rule 5: TaggedHash(PQKeyCommit, key_blob) != witness program"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 16,
+   "description": "invalid: ML-DSA-65 spend with three witness elements",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "expected 2 witness elements, got 3"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.1a",
+    "reason": "rule 7.1: stack is not exactly [signature, key_blob]"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 17,
+   "description": "invalid: extra element after the key blob (last element must be the key blob)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "key blob does not match the output commitment"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "5b",
+    "reason": "rule 5: TaggedHash(PQKeyCommit, key_blob) != witness program"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 18,
+   "description": "invalid: truncated signature (3308 bytes)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "wrong ML-DSA-65 signature length"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2a",
+    "reason": "rule 7.2: signature is neither 3,309 nor 3,310 bytes"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 19,
+   "description": "invalid: transaction modified after signing",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 20,
+   "description": "invalid: non-empty scriptSig",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "scriptSig must be empty for native witness programs"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "1",
+    "reason": "rule 1: scriptSig must be empty"
+   },
+   "trace": [
+    "1:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 21,
+   "description": "invalid: SIGHASH_SINGLE without a corresponding output",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "SIGHASH_SINGLE without a corresponding output"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.3",
+    "reason": "rule 7.3: SIGHASH_SINGLE without an output at the input's index"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x03)",
+    "7.3:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 22,
+   "description": "invalid: empty witness",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "empty witness stack"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "4",
+    "reason": "rule 4: no witness element remains"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 23,
+   "description": "invalid: key blob without a signature (1 element)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "expected 2 witness elements, got 1"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.1a",
+    "reason": "rule 7.1: stack is not exactly [signature, key_blob]"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 24,
+   "description": "invalid: empty key blob",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "empty key blob"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "5a",
+    "reason": "rule 5: key_blob is empty"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 25,
+   "description": "invalid: ML-DSA-65 key blob with a 1,951-byte public key",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "wrong ML-DSA-65 public key length"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.1b",
+    "reason": "rule 7.1: public key is not 1,952 bytes"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 26,
+   "description": "invalid: 3,311-byte signature",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "wrong ML-DSA-65 signature length"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2a",
+    "reason": "rule 7.2: signature is neither 3,309 nor 3,310 bytes"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 27,
+   "description": "invalid: key blob starting with 0x50 is parsed as an annex",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "key blob does not match the output commitment"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "5b",
+    "reason": "rule 5: TaggedHash(PQKeyCommit, key_blob) != witness program"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:annex removed",
+    "4:pass",
+    "5b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 28,
+   "description": "invalid: key type 0x50 with an annex (reserved key type)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "key type 0x50 is reserved"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "6a",
+    "reason": "rule 6: key type 0x50 is never valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:annex removed",
+    "4:pass",
+    "5:pass",
+    "6a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 29,
+   "description": "valid (upgrade hook), non-standard: undefined key type 0x02",
+   "file": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "rule": "6b",
+    "reason": "rule 6: undefined key type -> succeeds (upgrade hook)"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6b:accept"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 30,
+   "description": "valid (upgrade hook), non-standard: undefined key type 0x02 with 4 elements",
+   "file": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "rule": "6b",
+    "reason": "rule 6: undefined key type -> succeeds (upgrade hook)"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6b:accept"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 31,
+   "description": "valid (upgrade hook), non-standard: 20-byte witness v3 program",
+   "file": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "rule": "2",
+    "reason": "rule 2: witness program not 32 bytes -> succeeds (upgrade hook)"
+   },
+   "trace": [
+    "1:pass",
+    "2:accept"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 32,
+   "description": "invalid: non-empty scriptSig on a 20-byte witness v3 program (rule 1 comes before rule 2)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "scriptSig must be empty for native witness programs"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "1",
+    "reason": "rule 1: scriptSig must be empty"
+   },
+   "trace": [
+    "1:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 33,
+   "description": "invalid: non-canonical signature encoding, non-zero byte in an unused hint slot (FIPS 204 sigDecode rejects it)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 34,
+   "description": "invalid: non-canonical signature encoding, hint indices out of order in row 0 (FIPS 204 sigDecode rejects it)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 35,
+   "description": "invalid: undefined hash type 0x80",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x80"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 36,
+   "description": "invalid: undefined hash type 0x84",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x84"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 37,
+   "description": "invalid: ML-DSA-65 key blob with a 1,953-byte public key",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "wrong ML-DSA-65 public key length"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.1b",
+    "reason": "rule 7.1: public key is not 1,952 bytes"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 38,
+   "description": "invalid: signature made with the empty FIPS 204 context",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 39,
+   "description": "invalid: signature over the BIP-341 TapSighash of the same transaction",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "ML-DSA-65 signature verification failed"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.4",
+    "reason": "rule 7.4: ML-DSA.Verify(pk, msg, sig, ctx=bitcoin:pq:tx) fails"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x00)",
+    "7.3:pass",
+    "7.4:fail"
+   ],
+   "ml_dsa": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 40,
+   "description": "invalid: one-element stack starting with 0x50 (not an annex; reserved key type)",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "key type 0x50 is reserved"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "6a",
+    "reason": "rule 6: key type 0x50 is never valid"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6a:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 41,
+   "description": "valid (upgrade hook), non-standard: undefined key type 0x02 with an annex",
+   "file": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "error": null
+   },
+   "ours": {
+    "valid": true,
+    "standard": false,
+    "upgradable": true,
+    "rule": "6b",
+    "reason": "rule 6: undefined key type -> succeeds (upgrade hook)"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:annex removed",
+    "4:pass",
+    "5:pass",
+    "6b:accept"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 42,
+   "description": "invalid: SIGHASH_SINGLE|ANYONECANPAY without a corresponding output",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "SIGHASH_SINGLE without a corresponding output"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.3",
+    "reason": "rule 7.3: SIGHASH_SINGLE without an output at the input's index"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2:pass (hash_type 0x83)",
+    "7.3:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 43,
+   "description": "invalid: undefined hash type 0x04, signed over the SigMsg carrying 0x04",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x04"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 44,
+   "description": "invalid: undefined hash type 0x80, signed over the SigMsg carrying 0x80",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x80"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  },
+  {
+   "i": 45,
+   "description": "invalid: undefined hash type 0x84, signed over the SigMsg carrying 0x84",
+   "file": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "error": "invalid explicit hash type 0x84"
+   },
+   "ours": {
+    "valid": false,
+    "standard": false,
+    "upgradable": false,
+    "rule": "7.2b",
+    "reason": "rule 7.2: explicit hash_type byte not in {01,02,03,81,82,83}"
+   },
+   "trace": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass",
+    "7.2b:fail"
+   ],
+   "ml_dsa": null,
+   "match_valid": true,
+   "match_standard": true,
+   "match_upgradable": true,
+   "match_reason": true
+  }
+ ],
+ "new_spends": {
+  "43": {
+   "form": "new",
+   "hash_type": "0x4",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": null,
+   "a_validator_without_the_list_would": "ACCEPT"
+  },
+  "44": {
+   "form": "new",
+   "hash_type": "0x80",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": null,
+   "a_validator_without_the_list_would": "ACCEPT"
+  },
+  "45": {
+   "form": "new",
+   "hash_type": "0x84",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": null,
+   "a_validator_without_the_list_would": "ACCEPT"
+  },
+  "14": {
+   "form": "older",
+   "hash_type": "0x4",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": [
+    1,
+    26,
+    35,
+    36
+   ],
+   "a_validator_without_the_list_would": "reject at 7.4"
+  },
+  "35": {
+   "form": "older",
+   "hash_type": "0x80",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": [
+    1,
+    14,
+    26,
+    36
+   ],
+   "a_validator_without_the_list_would": "reject at 7.4"
+  },
+  "36": {
+   "form": "older",
+   "hash_type": "0x84",
+   "sig_len": 3310,
+   "our_rule": "7.2b",
+   "rules_passed_before": [
+    "1:pass",
+    "2:pass",
+    "3:no annex",
+    "4:pass",
+    "5:pass",
+    "6:pass (key type 0x01)",
+    "7.1:pass"
+   ],
+   "verifies_over_the_message_carrying_the_byte": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "first_3309_bytes_equal_an_older_spends_signature": [
+    1,
+    14,
+    26,
+    35
+   ],
+   "a_validator_without_the_list_would": "reject at 7.4"
+  },
+  "fields_that_differ_from_the_older_vector_with_the_same_byte": {
+   "43 vs 14": [
+    "in0.witness[0]"
+   ],
+   "44 vs 35": [
+    "in0.witness[0]"
+   ],
+   "45 vs 36": [
+    "in0.witness[0]"
+   ]
+  }
+ },
+ "spends_21_42": {
+  "21": {
+   "tested_input": 1,
+   "tested_input_rule": "7.3",
+   "hash_type": "0x3",
+   "input_0_valid": true,
+   "input_0_rule": "ok",
+   "input_0_ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "input_0_hash_type": "0x0",
+   "tested_input_still_verifies_over_the_message_with_the_single_check_skipped": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   }
+  },
+  "42": {
+   "tested_input": 1,
+   "tested_input_rule": "7.3",
+   "hash_type": "0x83",
+   "input_0_valid": true,
+   "input_0_rule": "ok",
+   "input_0_ml_dsa": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "input_0_hash_type": "0x0",
+   "tested_input_still_verifies_over_the_message_with_the_single_check_skipped": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   }
+  }
+ },
+ "other_inputs": {
+  "multi_input_spends": 10,
+  "with_an_invalid_or_unvalidated_other_input": {},
+  "detail": {
+   "2": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "3": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "4": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "5": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "6": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "7": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "8": {
+    "file_verdict_for_input": 0,
+    "file_valid": true,
+    "other_inputs": {
+     "1": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "9": {
+    "file_verdict_for_input": 1,
+    "file_valid": true,
+    "other_inputs": {
+     "0": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "21": {
+    "file_verdict_for_input": 1,
+    "file_valid": false,
+    "other_inputs": {
+     "0": "valid (rule ok), witness elements: 2"
+    }
+   },
+   "42": {
+    "file_verdict_for_input": 1,
+    "file_valid": false,
+    "other_inputs": {
+     "0": "valid (rule ok), witness elements: 2"
+    }
+   }
+  }
+ },
+ "carried_over": {
+  "identical_to_the_7ae644d_results": {
+   "invalid_addresses": true,
+   "derivation": true,
+   "bip39_selftest": true,
+   "hint_detail": true,
+   "undo": true,
+   "address_single_change": true,
+   "isolation": true,
+   "nearest_old_spend": true
+  },
+  "now": {
+   "invalid_addresses": [
+    {
+     "address": "bc1rrk6amt25z9j9tu8luxnsws678zcatudly0ang6rd5xj0d5l3alaqspntfs",
+     "network": "mainnet",
+     "reason_in_file": "bech32 checksum instead of bech32m (BIP-350)",
+     "rejected_as_key_address": true,
+     "valid_bip350_address_for_network": false,
+     "our_reading": "decoder refuses: wrong checksum variant for this witness version (hrp bc, bech32 checksum)"
+    },
+    {
+     "address": "bc1rRK6AMT25Z9J9TU8LUXNSWS678ZCATUDLY0ANG6RD5XJ0D5L3ALAQ9AR8VJ",
+     "network": "mainnet",
+     "reason_in_file": "mixed case",
+     "rejected_as_key_address": true,
+     "valid_bip350_address_for_network": false,
+     "our_reading": "decoder refuses: mixed case"
+    },
+    {
+     "address": "tb1rrk6amt25z9j9tu8luxnsws678zcatudly0ang6rd5xj0d5l3alaqj44gka",
+     "network": "mainnet",
+     "reason_in_file": "testnet address where mainnet is expected",
+     "rejected_as_key_address": true,
+     "valid_bip350_address_for_network": false,
+     "our_reading": "decoder refuses: invalid human-readable part (hrp tb, bech32m checksum)"
+    },
+    {
+     "address": "bc1zrk6amt25z9j9tu8luxnsws678zcatudly0ang6rd5xj0d5l3alaq6knz3v",
+     "network": "mainnet",
+     "reason_in_file": "witness version 2, not 3",
+     "rejected_as_key_address": true,
+     "valid_bip350_address_for_network": true,
+     "our_reading": "decodes (BIP-350) to witness v2, 32-byte program: not a v3 key address"
+    },
+    {
+     "address": "bc1rrk6amt25z9j9tu8luxnsws678zcatudly0ang6rd5xj0d5l3au40zq0w",
+     "network": "mainnet",
+     "reason_in_file": "31-byte witness v3 program: a valid BIP-350 address, but not a key address under this BIP",
+     "rejected_as_key_address": true,
+     "valid_bip350_address_for_network": true,
+     "our_reading": "decodes (BIP-350) to witness v3, 31-byte program: not a v3 key address"
+    }
+   ],
+   "derivation": [
+    {
+     "path": "m/3'/0'/0'/0'",
+     "passphrase": false,
+     "mnemonic->keygen_seed": true,
+     "pk_sha256 pq-crystals": true,
+     "pk_sha256 openssl": true,
+     "pk_sha256 dilithium-py": true,
+     "address_testnet": true
+    },
+    {
+     "path": "m/3'/1'/0'/0'",
+     "passphrase": false,
+     "mnemonic->keygen_seed": true,
+     "pk_sha256 pq-crystals": true,
+     "pk_sha256 openssl": true,
+     "pk_sha256 dilithium-py": true,
+     "address_testnet": true
+    },
+    {
+     "path": "m/3'/1'/0'/1'",
+     "passphrase": true,
+     "mnemonic->keygen_seed": true,
+     "pk_sha256 pq-crystals": true,
+     "pk_sha256 openssl": true,
+     "pk_sha256 dilithium-py": true,
+     "address_testnet": true
+    }
+   ],
+   "bip39_selftest": {
+    "english": "24 of 24",
+    "chinese_simplified": "24 of 24",
+    "chinese_traditional": "24 of 24",
+    "czech": "24 of 24",
+    "french": "24 of 24",
+    "italian": "24 of 24",
+    "japanese": "24 of 24",
+    "korean": "24 of 24",
+    "portuguese": "24 of 24",
+    "spanish": "24 of 24",
+    "russian": "24 of 24",
+    "turkish": "24 of 24",
+    "japanese, non-ASCII passphrase (bip32JP)": "24 of 24 (24 passphrases changed by NFKD)"
+   },
+   "hint_detail": {
+    "original_total_hints": 45,
+    "original_counts_nondecreasing": true,
+    "original_rows_strictly_increasing": true,
+    "original_unused_slots_all_zero": true,
+    "33": {
+     "changed_hint_bytes": [
+      54
+     ],
+     "slot_unused_in_original": true,
+     "original_value": [
+      0
+     ],
+     "new_value": [
+      1
+     ],
+     "outside_hint_identical": true,
+     "counts_unchanged": true,
+     "same_hint_positions_as_spend_0": true
+    },
+    "34": {
+     "changed_hint_bytes": [
+      0,
+      1
+     ],
+     "row0_len": 13,
+     "row0_original": [
+      45,
+      60,
+      63,
+      73
+     ],
+     "row0_new": [
+      60,
+      45,
+      63,
+      73
+     ],
+     "is_swap_of_first_two": true,
+     "row0_new_not_increasing": true,
+     "outside_hint_identical": true,
+     "counts_unchanged": true,
+     "same_hint_positions_as_spend_0": true
+    }
+   },
+   "undo": {
+    "32 with the scriptSig emptied": {
+     "valid": true,
+     "rule": "2"
+    },
+    "41 without the annex": {
+     "valid": true,
+     "rule": "6b",
+     "upgrade_hook": true,
+     "standard": false
+    }
+   },
+   "address_single_change": {
+    "0 = key-1 program, v3, bech32 (not m) checksum": true,
+    "1 = the valid key-1 mainnet address in mixed case": true,
+    "2 = the valid key-1 TESTNET address": true,
+    "3 = key-1 program as witness v2, bech32m": true,
+    "4 = key-1 program minus its last byte, v3, bech32m": true
+   },
+   "isolation": {
+    "33": {
+     "closest_valid_spend": 0,
+     "bytes_changed": 1,
+     "changed_offsets_from_hint_start": [
+      54
+     ],
+     "all_changes_in_hint_section": true,
+     "original_signature_restored_valid": true
+    },
+    "34": {
+     "closest_valid_spend": 0,
+     "bytes_changed": 2,
+     "changed_offsets_from_hint_start": [
+      0,
+      1
+     ],
+     "all_changes_in_hint_section": true,
+     "original_signature_restored_valid": true
+    },
+    "38": {
+     "reached_rule": "7.4",
+     "verifies_with_empty_context": {
+      "pq-crystals": true,
+      "openssl": true,
+      "dilithium-py": true
+     },
+     "verifies_with_bitcoin_pq_tx": {
+      "pq-crystals": false,
+      "openssl": false,
+      "dilithium-py": false
+     }
+    },
+    "39": {
+     "hash_type": 0,
+     "verifies_over_tapsighash": {
+      "pq-crystals": true,
+      "openssl": true,
+      "dilithium-py": true
+     }
+    },
+    "37": {
+     "key_blob_len": 1954,
+     "key_type": 1,
+     "output_commits_to_blob": true
+    },
+    "32": {
+     "program_len": 20,
+     "scriptSig_len": 1
+    },
+    "40": {
+     "stack_len": 1,
+     "first_byte": 80,
+     "output_commits_to_element": true
+    },
+    "41": {
+     "stack_len": 3,
+     "last_is_annex": true,
+     "key_type": 2
+    },
+    "42": {
+     "hash_type": "0x83",
+     "input_index": 1,
+     "outputs": 1,
+     "verifies_over_the_message_with_the_single_check_skipped": {
+      "pq-crystals": true,
+      "openssl": true,
+      "dilithium-py": true
+     }
+    },
+    "35": {
+     "sig_len": 3310,
+     "hash_type": "0x80",
+     "first_3309_bytes_equal_the_signature_of_old_spends": [
+      1,
+      14,
+      26
+     ],
+     "verifies_over_the_SIGHASH_ALL_0x01_message": {
+      "pq-crystals": true,
+      "openssl": true,
+      "dilithium-py": true
+     },
+     "verifies_over_the_message_with_this_byte_committed": {
+      "pq-crystals": false,
+      "openssl": false,
+      "dilithium-py": false
+     }
+    },
+    "36": {
+     "sig_len": 3310,
+     "hash_type": "0x84",
+     "first_3309_bytes_equal_the_signature_of_old_spends": [
+      1,
+      14,
+      26
+     ],
+     "verifies_over_the_SIGHASH_ALL_0x01_message": {
+      "pq-crystals": true,
+      "openssl": true,
+      "dilithium-py": true
+     },
+     "verifies_over_the_message_with_this_byte_committed": {
+      "pq-crystals": false,
+      "openssl": false,
+      "dilithium-py": false
+     }
+    }
+   },
+   "nearest_old_spend": {
+    "32": {
+     "nearest_old_spend": 31,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.scriptSig"
+     ],
+     "bytes_that_differ": 1,
+     "new_signature": false
+    },
+    "33": {
+     "nearest_old_spend": 0,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 1,
+     "new_signature": false
+    },
+    "34": {
+     "nearest_old_spend": 0,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 2,
+     "new_signature": false
+    },
+    "35": {
+     "nearest_old_spend": 1,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 1,
+     "new_signature": false
+    },
+    "36": {
+     "nearest_old_spend": 1,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 1,
+     "new_signature": false
+    },
+    "37": {
+     "nearest_old_spend": 25,
+     "old_spend_valid": false,
+     "fields_that_differ": [
+      "in0.witness[1]",
+      "spent0"
+     ],
+     "bytes_that_differ": 3,
+     "new_signature": false
+    },
+    "38": {
+     "nearest_old_spend": 0,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 3288,
+     "new_signature": true
+    },
+    "39": {
+     "nearest_old_spend": 0,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness[0]"
+     ],
+     "bytes_that_differ": 3286,
+     "new_signature": true
+    },
+    "40": {
+     "nearest_old_spend": 23,
+     "old_spend_valid": false,
+     "fields_that_differ": [
+      "in0.witness[0]",
+      "spent0"
+     ],
+     "bytes_that_differ": 2,
+     "new_signature": false
+    },
+    "41": {
+     "nearest_old_spend": 29,
+     "old_spend_valid": true,
+     "fields_that_differ": [
+      "in0.witness.n",
+      "in0.witness[2]"
+     ],
+     "bytes_that_differ": 6,
+     "new_signature": false
+    },
+    "42": {
+     "nearest_old_spend": 21,
+     "old_spend_valid": false,
+     "fields_that_differ": [
+      "in1.witness[0]"
+     ],
+     "bytes_that_differ": 3297,
+     "new_signature": true
+    }
+   }
+  }
+ }
+}
