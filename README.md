@@ -5,6 +5,16 @@ Post-Quantum Outputs" (`Zaenus/btc-safe`, `docs/bip/0001-test-vectors.json` at c
 `a6890b5429c5564067cf8fc9deb14b047463e61c`), done for
 [Zaenus/btc-safe#2](https://github.com/Zaenus/btc-safe/issues/2).
 
+The file was checked three times, as it changed in response to the notes in `SPEC_NOTES.md`:
+
+| Commit of `Zaenus/btc-safe` | Spends | Script | Report |
+|---|---|---|---|
+| `a6890b5` | 32 | `run_checks.py` | `RESULTS.md` |
+| `7ae644d` (PR #7) | 43, and 5 invalid addresses | `check_7ae644d.py` | `RESULTS-7ae644d.md` |
+| `3ff771f` (PR #8) | 46 | `check_3ff771f.py` | `RESULTS-3ff771f.md` |
+
+The sections below describe the first round in full; the later rounds are under "Run".
+
 ## What is checked
 
 | Section | Content |
@@ -100,23 +110,36 @@ python -I check_3ff771f.py
 refuses to run unless the vector file has SHA-256 `32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e`.
 It then:
 
-* shows exactly what differs from the `7ae644d` file (only spends 21 and 42, only input 0's witness, same txid, the
-  tested input untouched; three spends added);
+* shows exactly what differs from the `7ae644d` file (only spends 21 and 42, only input 0's witness, same txid and
+  spent outputs, the tested input untouched; three spends added);
 * runs all 46 spends through the same validator and libraries;
-* checks that 43 to 45 are what they say: the signature verifies over BIP-341's SigMsg evaluated with the undefined
-  byte and not over the SIGHASH_ALL message, and every rule before 7.2 passes, so a validator without the list of
-  allowed types would accept them. The older form (14, 35, 36) is shown beside them: together the two forms catch a
-  validator that ignores the byte and one that commits it without checking it;
-* checks that input 0 of spends 21 and 42 is valid by itself, and that in every multi-input spend of the file every
-  other input is valid, as the text now says;
-* runs every `7ae644d` check again on the new file and compares each with the recorded result.
+* examines spends 43 to 45. BIP-341 forbids undefined hash types, so it defines no message for them; the script
+  writes out the two natural computations a validator might still make, from their sources: BIP-341's field rules
+  applied as written (`sha_outputs` included unless the low two bits say NONE or SINGLE), and the structure of
+  Bitcoin Core's `SignatureHashSchnorr` with its range check removed (`sha_outputs` only when the output type equals
+  ALL). The two agree on every defined type of every spend and differ on these bytes. Spends 43 to 45 are valid
+  signatures over the first, with every rule before 7.2 passing; the older 14, 35, 36 are valid over the SIGHASH_ALL
+  message. The report tabulates what a validator that fails to reject the byte would do with each, by which message
+  it computes;
+* checks that input 0 of spends 21 and 42 is valid by itself, that in every multi-input spend of the file every other
+  input is valid, and the transaction-level conditions that can be tested without a chain (values, duplicate inputs,
+  weight, lock time), since the text now speaks of validators that check whole transactions;
+* runs every `7ae644d` check again on the new file, and the validator's rows for spends 0 to 42, and compares each with
+  the recorded result. This is a regression check: the inputs are the same bytes except input 0's witness in spends
+  21 and 42. It is compared on the libraries present in the run, and the optional Japanese BIP-39 set is left out of
+  the comparison (the report says whether it was run);
+* records the environment (library versions, the commits of the sources read) in the report.
+
+With `VC_BACKENDS` restricted to one independent library the script still runs, and the report says that the
+agreement check between two implementations was not exercised.
 
 Results: `results/results-3ff771f.json`; report `RESULTS-3ff771f.md`.
 
 ## Limits
 
-* Only the input named by each vector's `input_index` is validated, as the file intends. `RESULTS-7ae644d.md` lists
-  what the other inputs would give.
+* The verdict compared with the file is for the input named by each vector's `input_index`, as the file intends.
+  From `7ae644d` on the other inputs are validated too and reported (`RESULTS-7ae644d.md`, `RESULTS-3ff771f.md`).
+  Whole-transaction conditions are tested only as far as they need no chain.
 * Deserialization follows Bitcoin Core's rules that matter here (canonical compact sizes,
   no superfluous witness, no trailing bytes); it is not a full node.
 * At `a6890b5` the mnemonic to key-generation-seed step could not be implemented from the text and was not checked

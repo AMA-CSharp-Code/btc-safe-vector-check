@@ -1,16 +1,38 @@
 {
  "vectors": "Zaenus/btc-safe docs/bip/0001-test-vectors.json @ 3ff771f56af93646367a09986b216e646e960c77",
  "vectors_sha256": "32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e",
+ "environment": {
+  "vectors": "Zaenus/btc-safe docs/bip/0001-test-vectors.json @ 3ff771f56af93646367a09986b216e646e960c77",
+  "vectors_sha256": "32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e",
+  "bip_text_sha256": "4528e4c2773ae4d2f0f38cfdca8c68061b4ff07c8844aeb7de0af2811d9b15e7",
+  "libraries_in_this_run": [
+   "pq-crystals",
+   "openssl",
+   "dilithium-py"
+  ],
+  "independent_libraries_in_this_run": [
+   "pq-crystals",
+   "openssl"
+  ],
+  "pq_crystals_commit": "d35ba3fe5449bee3e6d43e1f296c3ca818bd36be",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "bitcoin_bips_commit": "8a959f1c18583398b56f5e727c26ce2d2619020e",
+  "bitcoin_core_source_read": "bitcoin/bitcoin v28.0 src/script/interpreter.cpp, SignatureHashSchnorr (lines 1478-1554)",
+  "openssl_version": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+  "dilithium_py_version": "1.4.0"
+ },
  "changes": {
+  "top_level_keys_identical": true,
   "sections_identical": {
-   "title": true,
-   "generator": true,
-   "notes": true,
    "constants": true,
-   "keys": true,
    "derivation": true,
+   "generator": true,
+   "invalid_addresses": true,
+   "keys": true,
+   "notes": true,
    "sighash": true,
-   "invalid_addresses": true
+   "title": true
   },
   "new_top_level": [],
   "spends_before": 43,
@@ -30,8 +52,15 @@
      "in0.witness[1]"
     ],
     "txid_unchanged": true,
+    "serialization_without_witness_unchanged": true,
+    "spent_outputs_unchanged": true,
     "tested_input_witness_unchanged": true,
-    "verdict_fields_unchanged": true
+    "verdict_fields_unchanged": true,
+    "input_0_witness_sizes_before": [],
+    "input_0_witness_sizes_now": [
+     3309,
+     1953
+    ]
    },
    "42": {
     "json_keys_changed": [
@@ -43,8 +72,15 @@
      "in0.witness[1]"
     ],
     "txid_unchanged": true,
+    "serialization_without_witness_unchanged": true,
+    "spent_outputs_unchanged": true,
     "tested_input_witness_unchanged": true,
-    "verdict_fields_unchanged": true
+    "verdict_fields_unchanged": true,
+    "input_0_witness_sizes_before": [],
+    "input_0_witness_sizes_now": [
+     3309,
+     1953
+    ]
    }
   }
  },
@@ -1582,13 +1618,48 @@
    "match_reason": true
   }
  ],
+ "two_evaluations": {
+  "defined_types": [
+   "0x00",
+   "0x01",
+   "0x02",
+   "0x03",
+   "0x81",
+   "0x82",
+   "0x83"
+  ],
+  "messages_compared": 318,
+  "mismatches": 0,
+  "cases_where_all_three_refuse (SINGLE without a matching output)": 4,
+  "undefined_bytes": {
+   "spend 43, byte 0x04": {
+    "by_text_equals_the_defined_message_with_the_byte_substituted": true,
+    "by_text_length": 174,
+    "core_shape_length": 142,
+    "core_shape_is_the_text_message_with_sha_outputs_removed": true
+   },
+   "spend 44, byte 0x80": {
+    "by_text_equals_the_defined_message_with_the_byte_substituted": true,
+    "by_text_length": 125,
+    "core_shape_length": 93,
+    "core_shape_is_the_text_message_with_sha_outputs_removed": true
+   },
+   "spend 45, byte 0x84": {
+    "by_text_equals_the_defined_message_with_the_byte_substituted": true,
+    "by_text_length": 125,
+    "core_shape_length": 93,
+    "core_shape_is_the_text_message_with_sha_outputs_removed": true
+   }
+  }
+ },
  "new_spends": {
   "43": {
-   "form": "new",
-   "hash_type": "0x4",
+   "form": "new (PR #8)",
+   "hash_type": "0x04",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1597,10 +1668,15 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
     "pq-crystals": true,
     "openssl": true,
     "dilithium-py": true
+   },
+   "verifies_over_the_message_of_Core_shape": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
    },
    "verifies_over_the_SIGHASH_ALL_0x01_message": {
     "pq-crystals": false,
@@ -1608,14 +1684,17 @@
     "dilithium-py": false
    },
    "first_3309_bytes_equal_an_older_spends_signature": null,
-   "a_validator_without_the_list_would": "ACCEPT"
+   "lax_validator_by_the_text": "ACCEPT",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "reject at 7.4"
   },
   "44": {
-   "form": "new",
+   "form": "new (PR #8)",
    "hash_type": "0x80",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1624,10 +1703,15 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
     "pq-crystals": true,
     "openssl": true,
     "dilithium-py": true
+   },
+   "verifies_over_the_message_of_Core_shape": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
    },
    "verifies_over_the_SIGHASH_ALL_0x01_message": {
     "pq-crystals": false,
@@ -1635,14 +1719,17 @@
     "dilithium-py": false
    },
    "first_3309_bytes_equal_an_older_spends_signature": null,
-   "a_validator_without_the_list_would": "ACCEPT"
+   "lax_validator_by_the_text": "ACCEPT",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "reject at 7.4"
   },
   "45": {
-   "form": "new",
+   "form": "new (PR #8)",
    "hash_type": "0x84",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1651,10 +1738,15 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
     "pq-crystals": true,
     "openssl": true,
     "dilithium-py": true
+   },
+   "verifies_over_the_message_of_Core_shape": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
    },
    "verifies_over_the_SIGHASH_ALL_0x01_message": {
     "pq-crystals": false,
@@ -1662,14 +1754,17 @@
     "dilithium-py": false
    },
    "first_3309_bytes_equal_an_older_spends_signature": null,
-   "a_validator_without_the_list_would": "ACCEPT"
+   "lax_validator_by_the_text": "ACCEPT",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "reject at 7.4"
   },
   "14": {
    "form": "older",
-   "hash_type": "0x4",
+   "hash_type": "0x04",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1678,7 +1773,12 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_message_of_Core_shape": {
     "pq-crystals": false,
     "openssl": false,
     "dilithium-py": false
@@ -1694,14 +1794,17 @@
     35,
     36
    ],
-   "a_validator_without_the_list_would": "reject at 7.4"
+   "lax_validator_by_the_text": "reject at 7.4",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "ACCEPT"
   },
   "35": {
    "form": "older",
    "hash_type": "0x80",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1710,7 +1813,12 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_message_of_Core_shape": {
     "pq-crystals": false,
     "openssl": false,
     "dilithium-py": false
@@ -1726,14 +1834,17 @@
     26,
     36
    ],
-   "a_validator_without_the_list_would": "reject at 7.4"
+   "lax_validator_by_the_text": "reject at 7.4",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "ACCEPT"
   },
   "36": {
    "form": "older",
    "hash_type": "0x84",
    "sig_len": 3310,
    "our_rule": "7.2b",
-   "rules_passed_before": [
+   "every_rule_before_7.2_passes": true,
+   "rules_before": [
     "1:pass",
     "2:pass",
     "3:no annex",
@@ -1742,7 +1853,12 @@
     "6:pass (key type 0x01)",
     "7.1:pass"
    ],
-   "verifies_over_the_message_carrying_the_byte": {
+   "verifies_over_the_message_by_the_text": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   },
+   "verifies_over_the_message_of_Core_shape": {
     "pq-crystals": false,
     "openssl": false,
     "dilithium-py": false
@@ -1758,7 +1874,9 @@
     26,
     35
    ],
-   "a_validator_without_the_list_would": "reject at 7.4"
+   "lax_validator_by_the_text": "reject at 7.4",
+   "lax_validator_of_Core_shape": "reject at 7.4",
+   "lax_validator_that_ignores_the_byte": "ACCEPT"
   },
   "fields_that_differ_from_the_older_vector_with_the_same_byte": {
    "43 vs 14": [
@@ -1776,7 +1894,7 @@
   "21": {
    "tested_input": 1,
    "tested_input_rule": "7.3",
-   "hash_type": "0x3",
+   "tested_input_hash_type": "0x03",
    "input_0_valid": true,
    "input_0_rule": "ok",
    "input_0_ml_dsa": {
@@ -1784,8 +1902,10 @@
     "openssl": true,
     "dilithium-py": true
    },
-   "input_0_hash_type": "0x0",
-   "tested_input_still_verifies_over_the_message_with_the_single_check_skipped": {
+   "input_0_signature_bytes": 3309,
+   "input_0_hash_type": "0x00",
+   "input_0_and_tested_input_use_the_same_key": false,
+   "tested_input_verifies_over_the_message_with_the_single_check_skipped": {
     "pq-crystals": true,
     "openssl": true,
     "dilithium-py": true
@@ -1794,7 +1914,7 @@
   "42": {
    "tested_input": 1,
    "tested_input_rule": "7.3",
-   "hash_type": "0x83",
+   "tested_input_hash_type": "0x83",
    "input_0_valid": true,
    "input_0_rule": "ok",
    "input_0_ml_dsa": {
@@ -1802,8 +1922,10 @@
     "openssl": true,
     "dilithium-py": true
    },
-   "input_0_hash_type": "0x0",
-   "tested_input_still_verifies_over_the_message_with_the_single_check_skipped": {
+   "input_0_signature_bytes": 3309,
+   "input_0_hash_type": "0x00",
+   "input_0_and_tested_input_use_the_same_key": false,
+   "tested_input_verifies_over_the_message_with_the_single_check_skipped": {
     "pq-crystals": true,
     "openssl": true,
     "dilithium-py": true
@@ -1812,7 +1934,8 @@
  },
  "other_inputs": {
   "multi_input_spends": 10,
-  "with_an_invalid_or_unvalidated_other_input": {},
+  "other_inputs_checked": 10,
+  "not_valid_by_a_full_ML_DSA_spend": {},
   "detail": {
    "2": {
     "file_verdict_for_input": 0,
@@ -1886,6 +2009,20 @@
    }
   }
  },
+ "transaction_level": {
+  "spends": 46,
+  "spends_failing_a_condition": [],
+  "max_weight": 11254,
+  "conditions": [
+   "inputs_match_spent_outputs",
+   "no_duplicate_inputs",
+   "has_outputs",
+   "values_in_range",
+   "outputs_do_not_exceed_inputs",
+   "locktime_is_0",
+   "weight_at_most_400000"
+  ]
+ },
  "carried_over": {
   "identical_to_the_7ae644d_results": {
    "invalid_addresses": true,
@@ -1895,7 +2032,14 @@
    "undo": true,
    "address_single_change": true,
    "isolation": true,
-   "nearest_old_spend": true
+   "nearest_old_spend": true,
+   "validator rows of spends 0-42": true
+  },
+  "spend_rows_that_differ": [],
+  "not_compared_because_expected_to_differ": "other_inputs (input 0 of spends 21 and 42 is now valid)",
+  "optional_japanese_bip39_set": {
+   "this_run": "24 of 24 (24 passphrases changed by NFKD)",
+   "recorded_7ae644d_run": "24 of 24 (24 passphrases changed by NFKD)"
   },
   "now": {
    "invalid_addresses": [

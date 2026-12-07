@@ -95,16 +95,41 @@ Notes 9, 10, 11 and 13 are closed by PR #8; everything was checked again (`RESUL
 with the file.
 
 * **9** closed both ways: the text says the verdict is for the input at `input_index`, and input 0 of spends 21 and
-  42 now carries a valid signature. In every multi-input spend of the file every other input is valid, so a validator
-  that checks whole transactions reaches the tested rule.
-* **10** closed: spends 43 to 45 sign 0x04, 0x80 and 0x84 over the SigMsg that carries the byte. Each verifies over
-  that message and fails only at rule 7.2. The older form (14, 35, 36) stays in the file, and the two forms are
-  complementary: the older one catches a validator that ignores the byte, the new one a validator that commits the
-  byte without checking it against the list.
+  42 now carries a valid signature. In every multi-input spend of the file every other input is valid, and the
+  transaction-level conditions that can be tested without a chain pass for all 46 spends.
+* **10** closed: spends 43 to 45 sign 0x04, 0x80 and 0x84 over a message that carries the byte, and every rule before
+  7.2 passes. The older form (14, 35, 36) stays in the file. See note 14 for exactly which lax validators each form
+  catches.
 * **11** closed: rule 7.1 states the order (stack shape, then public key length), which is the order this checker
   always used.
-* **12** (P2SH-wrapped witness v3) stays a note, by the author's choice: the vectors are per input and a P2SH-wrapped
-  program is not validated under these rules at all. Agreed.
+* **12** (P2SH-wrapped witness v3) stays a note. The author's reason
+  ([comment](https://github.com/Zaenus/btc-safe/issues/2#issuecomment-7490402331)): the vectors are per input. Agreed:
+  a P2SH-wrapped program is not validated under these rules at all.
 * **13** closed: the credit paragraph records the check of `7ae644d`.
 
-No new notes.
+Met while checking PR #8. It changes no result.
+
+14. **Which message an undefined hash type is "signed over" (for information).** BIP-341 lists "using any undefined
+    hash_type" as a validation failure (`bip-0341.mediawiki` line 94 at the pinned commit), so it defines no SigMsg for
+    0x04, 0x80 or 0x84, and rule 7.3 imports SigMsg "exactly as defined in BIP-341". A validator that nevertheless
+    fails to reject the byte computes some message, and two computations are natural. They agree on every defined
+    type and differ on these bytes:
+    * BIP-341's field rules applied as written, by bit masks: `sha_outputs` is included "if hash_type & 3 does not
+      equal SIGHASH_NONE or SIGHASH_SINGLE" (line 111). Included for 0x04, 0x80, 0x84.
+    * The structure of Bitcoin Core's `SignatureHashSchnorr` (v28.0, `src/script/interpreter.cpp` lines 1509 and
+      1523): `output_type = hash_type & 3` (ALL for 0x00), and `sha_outputs` only `if (output_type == SIGHASH_ALL)`. Left out for
+      0x04, 0x80, 0x84.
+
+    Spends 43 to 45 are signed over the first. So:
+
+    | vector | lax validator computing by the text | lax validator of Core's structure | lax validator ignoring the byte |
+    |---|---|---|---|
+    | 43, 44, 45 | accepts (caught) | rejects at 7.4 (right verdict, wrong rule) | rejects at 7.4 |
+    | 14, 35, 36 | rejects at 7.4 | rejects at 7.4 | accepts (caught) |
+
+    The middle column is the only gap, and it is a narrow one: Core's function carries its own range check (line
+    1511), so code that reuses it unchanged rejects the byte before computing anything. A validator would have to copy
+    Core's structure and drop that check. The text's sentence that 43 to 45 "fail only at rule 7.2" is accurate in the
+    sense that nothing else in the spend is defective. If completeness is wanted, a third form signed over the
+    message without `sha_outputs` would close the column; a sentence saying which computation 43 to 45 use would
+    serve as well. Neither is needed for the vectors to be correct.
