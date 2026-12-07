@@ -60,3 +60,31 @@ implementers could differ, and suggests wording or a vector.
 | G7 | undefined key type with an annex | valid, non-standard |
 | G8 | invalid addresses: the bech32 (non-m) form of a v3 program, a wrong HRP | rejected |
 | G9 | SIGHASH_SINGLE\|ANYONECANPAY (0x83) without a matching output | invalid, rule 7.3 |
+
+## After PR #7 (merge `7ae644d`, 2026-12-07)
+
+Notes 1 to 7 are closed by the text at `7ae644d` (rule order; rule 2; rule 3; rule 7.1; rule 7.4 and `sigDecode`;
+relay policy; the derivation, now fully specified). G1 to G9 are in the file as spends 32 to 42 and the
+`invalid_addresses` section. Everything was checked again (`RESULTS-7ae644d.md`); nothing disagrees with the file.
+
+Met while checking the new cases. None changes a result.
+
+9. **Verdicts are per input, and the text does not say so.** The test-vector section says the spends are "complete
+   signed transactions, each marked valid or invalid"; the verdict is in fact for the input named by `input_index`.
+   It matters for spends 21 and 42 (SIGHASH_SINGLE without a matching output, input 1): their input 0 is a 32-byte
+   witness v3 program with an EMPTY witness, which fails rule 4 by itself. A validator that checks the whole
+   transaction rejects it at input 0 and never reaches the rule the vector is for. In every other multi-input spend
+   (2 to 9) the other input is valid. Suggest: say in the text that the verdict is for `input_index`, or give input 0
+   of spends 21 and 42 a valid signature so the tested rule is the transaction's only defect.
+10. **What spends 35 and 36 test (as 14 does).** Their first 3,309 bytes are spend 1's SIGHASH_ALL (0x01) signature;
+    only the hash-type byte is replaced (0x80, 0x84; in 14, 0x04). They catch a validator that ignores the byte and
+    verifies the SIGHASH_ALL message. A validator that skips the list of allowed types but still writes the byte
+    into the message rejects them anyway, at 7.4 instead of 7.2, so it passes the vector with the wrong rule.
+    Optional: a second form signed over the message with the undefined byte in the hash_type field (as spends 21 and
+    42 are signed over the message a validator computes when it skips the SIGHASH_SINGLE check) would catch that one.
+11. **Rule 7.1 has two conditions and no order** (stack shape; public key length). Both fail, so the result cannot
+    differ; only the error string could, for a spend with both defects. No vector has both. For information.
+12. **P2SH-wrapped witness v3** is stated to remain unencumbered. No vector covers it, and this checker does not
+    model it. For information.
+13. **The credit paragraph** says spends 32 to 42 and the invalid addresses "have not yet been checked
+    independently". They now have (`RESULTS-7ae644d.md`).

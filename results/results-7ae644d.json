@@ -10,6 +10,82 @@
   "sighash": true,
   "spends 0-31 identical": true
  },
+ "new_top_level": [
+  "invalid_addresses",
+  "notes"
+ ],
+ "other_inputs": {
+  "2": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "3": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "4": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "5": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "6": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "7": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "8": {
+   "file_verdict_for_input": 0,
+   "file_valid": true,
+   "other_inputs": {
+    "1": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "9": {
+   "file_verdict_for_input": 1,
+   "file_valid": true,
+   "other_inputs": {
+    "0": "valid (rule ok), witness elements: 2"
+   }
+  },
+  "21": {
+   "file_verdict_for_input": 1,
+   "file_valid": false,
+   "other_inputs": {
+    "0": "INVALID (rule 4), witness elements: 0"
+   }
+  },
+  "42": {
+   "file_verdict_for_input": 1,
+   "file_valid": false,
+   "other_inputs": {
+    "0": "INVALID (rule 4), witness elements: 0"
+   }
+  }
+ },
  "spends": [
   {
    "i": 0,
@@ -1511,15 +1587,50 @@
   "42": {
    "hash_type": "0x83",
    "input_index": 1,
-   "outputs": 1
+   "outputs": 1,
+   "verifies_over_the_message_with_the_single_check_skipped": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   }
   },
   "35": {
    "sig_len": 3310,
-   "hash_type": "0x80"
+   "hash_type": "0x80",
+   "first_3309_bytes_equal_the_signature_of_old_spends": [
+    1,
+    14,
+    26
+   ],
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "verifies_over_the_message_with_this_byte_committed": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   }
   },
   "36": {
    "sig_len": 3310,
-   "hash_type": "0x84"
+   "hash_type": "0x84",
+   "first_3309_bytes_equal_the_signature_of_old_spends": [
+    1,
+    14,
+    26
+   ],
+   "verifies_over_the_SIGHASH_ALL_0x01_message": {
+    "pq-crystals": true,
+    "openssl": true,
+    "dilithium-py": true
+   },
+   "verifies_over_the_message_with_this_byte_committed": {
+    "pq-crystals": false,
+    "openssl": false,
+    "dilithium-py": false
+   }
   }
  },
  "invalid_addresses": [
@@ -1528,6 +1639,7 @@
    "network": "mainnet",
    "reason_in_file": "bech32 checksum instead of bech32m (BIP-350)",
    "rejected_as_key_address": true,
+   "valid_bip350_address_for_network": false,
    "our_reading": "decoder refuses: wrong checksum variant for this witness version (hrp bc, bech32 checksum)"
   },
   {
@@ -1535,6 +1647,7 @@
    "network": "mainnet",
    "reason_in_file": "mixed case",
    "rejected_as_key_address": true,
+   "valid_bip350_address_for_network": false,
    "our_reading": "decoder refuses: mixed case"
   },
   {
@@ -1542,6 +1655,7 @@
    "network": "mainnet",
    "reason_in_file": "testnet address where mainnet is expected",
    "rejected_as_key_address": true,
+   "valid_bip350_address_for_network": false,
    "our_reading": "decoder refuses: invalid human-readable part (hrp tb, bech32m checksum)"
   },
   {
@@ -1549,6 +1663,7 @@
    "network": "mainnet",
    "reason_in_file": "witness version 2, not 3",
    "rejected_as_key_address": true,
+   "valid_bip350_address_for_network": true,
    "our_reading": "decodes (BIP-350) to witness v2, 32-byte program: not a v3 key address"
   },
   {
@@ -1556,6 +1671,7 @@
    "network": "mainnet",
    "reason_in_file": "31-byte witness v3 program: a valid BIP-350 address, but not a key address under this BIP",
    "rejected_as_key_address": true,
+   "valid_bip350_address_for_network": true,
    "our_reading": "decodes (BIP-350) to witness v3, 31-byte program: not a v3 key address"
   }
  ],
@@ -1587,5 +1703,188 @@
    "pk_sha256 dilithium-py": true,
    "address_testnet": true
   }
- ]
+ ],
+ "bip39_selftest": {
+  "english": "24 of 24",
+  "chinese_simplified": "24 of 24",
+  "chinese_traditional": "24 of 24",
+  "czech": "24 of 24",
+  "french": "24 of 24",
+  "italian": "24 of 24",
+  "japanese": "24 of 24",
+  "korean": "24 of 24",
+  "portuguese": "24 of 24",
+  "spanish": "24 of 24",
+  "russian": "24 of 24",
+  "turkish": "24 of 24",
+  "japanese, non-ASCII passphrase (bip32JP)": "24 of 24 (24 passphrases changed by NFKD)"
+ },
+ "hint_detail": {
+  "original_total_hints": 45,
+  "original_counts_nondecreasing": true,
+  "original_rows_strictly_increasing": true,
+  "original_unused_slots_all_zero": true,
+  "33": {
+   "changed_hint_bytes": [
+    54
+   ],
+   "slot_unused_in_original": true,
+   "original_value": [
+    0
+   ],
+   "new_value": [
+    1
+   ],
+   "outside_hint_identical": true,
+   "counts_unchanged": true,
+   "same_hint_positions_as_spend_0": true
+  },
+  "34": {
+   "changed_hint_bytes": [
+    0,
+    1
+   ],
+   "row0_len": 13,
+   "row0_original": [
+    45,
+    60,
+    63,
+    73
+   ],
+   "row0_new": [
+    60,
+    45,
+    63,
+    73
+   ],
+   "is_swap_of_first_two": true,
+   "row0_new_not_increasing": true,
+   "outside_hint_identical": true,
+   "counts_unchanged": true,
+   "same_hint_positions_as_spend_0": true
+  }
+ },
+ "nearest_old_spend": {
+  "32": {
+   "nearest_old_spend": 31,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.scriptSig"
+   ],
+   "bytes_that_differ": 1,
+   "new_signature": false
+  },
+  "33": {
+   "nearest_old_spend": 0,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 1,
+   "new_signature": false
+  },
+  "34": {
+   "nearest_old_spend": 0,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 2,
+   "new_signature": false
+  },
+  "35": {
+   "nearest_old_spend": 1,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 1,
+   "new_signature": false
+  },
+  "36": {
+   "nearest_old_spend": 1,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 1,
+   "new_signature": false
+  },
+  "37": {
+   "nearest_old_spend": 25,
+   "old_spend_valid": false,
+   "fields_that_differ": [
+    "in0.witness[1]",
+    "spent0"
+   ],
+   "bytes_that_differ": 3,
+   "new_signature": false
+  },
+  "38": {
+   "nearest_old_spend": 0,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 3288,
+   "new_signature": true
+  },
+  "39": {
+   "nearest_old_spend": 0,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness[0]"
+   ],
+   "bytes_that_differ": 3286,
+   "new_signature": true
+  },
+  "40": {
+   "nearest_old_spend": 23,
+   "old_spend_valid": false,
+   "fields_that_differ": [
+    "in0.witness[0]",
+    "spent0"
+   ],
+   "bytes_that_differ": 2,
+   "new_signature": false
+  },
+  "41": {
+   "nearest_old_spend": 29,
+   "old_spend_valid": true,
+   "fields_that_differ": [
+    "in0.witness.n",
+    "in0.witness[2]"
+   ],
+   "bytes_that_differ": 6,
+   "new_signature": false
+  },
+  "42": {
+   "nearest_old_spend": 21,
+   "old_spend_valid": false,
+   "fields_that_differ": [
+    "in1.witness[0]"
+   ],
+   "bytes_that_differ": 3297,
+   "new_signature": true
+  }
+ },
+ "undo": {
+  "32 with the scriptSig emptied": {
+   "valid": true,
+   "rule": "2"
+  },
+  "41 without the annex": {
+   "valid": true,
+   "rule": "6b",
+   "upgrade_hook": true,
+   "standard": false
+  }
+ },
+ "address_single_change": {
+  "0 = key-1 program, v3, bech32 (not m) checksum": true,
+  "1 = the valid key-1 mainnet address in mixed case": true,
+  "2 = the valid key-1 TESTNET address": true,
+  "3 = key-1 program as witness v2, bech32m": true,
+  "4 = key-1 program minus its last byte, v3, bech32m": true
+ }
 }

@@ -60,23 +60,48 @@ text and the vectors at that commit are in `upstream/7ae644d/`.
 python -I check_7ae644d.py
 ```
 
-refuses to run unless the vector file has SHA-256 `68789044cf128c90d3dbd14fff891344a68ac22681ce9bf6ab583bc34877192e`,
-checks that everything from `a6890b5` is unchanged, runs all 43 spends through the same validator and libraries, checks
-what each new invalid spend's description claims (e.g. spend 38 verifies under the empty context, spend 39 over the
-BIP-341 TapSighash), the invalid addresses, and the derivation from mnemonic to address as the clarified text gives it.
-Results: `results/results-7ae644d.json`; report `RESULTS-7ae644d.md`.
+refuses to run unless the vector file has SHA-256 `68789044cf128c90d3dbd14fff891344a68ac22681ce9bf6ab583bc34877192e`.
+It then:
+
+* checks that everything from `a6890b5` is unchanged and lists the new top-level sections;
+* runs all 43 spends through the same validator (not changed: the clarified rules already matched it) and libraries;
+* checks what each new invalid spend's description claims: 33 and 34 keep spend 0's hint positions in a
+  non-canonical encoding and become valid when the bytes are put back; 38 verifies under the empty context; 39 over
+  the BIP-341 TapSighash; 35 and 36 are spend 1's signature with the hash-type byte replaced; 42 verifies over the
+  message a validator would compute if it skipped the SIGHASH_SINGLE check;
+* finds, for each new spend, the old spend it was made from and how many fields and bytes differ;
+* checks each invalid address is the key-1 address with one change, and separates the ones that fail BIP-173/350
+  decoding from the ones that are valid BIP-350 addresses but not witness v3 key addresses;
+* derives the three derivation vectors from the mnemonic, as the clarified text gives the scheme. The BIP-39 step
+  (`bip39_seed`) is first checked against the reference implementation's vectors in `reference/bip39-vectors.json`
+  (trezor/python-mnemonic at the commit in `reference/bip39-vectors-commit.txt`; every passphrase there is ASCII);
+* reports what the other inputs of multi-input spends give under the same rules.
+
+Optional, for the passphrase's NFKD step: the Japanese set that BIP-39 links to has a non-ASCII passphrase. Its
+repository states no licence, so it is not copied here. Download it and the script checks it by hash and uses it:
+
+```
+curl -L -o reference/bip39-vectors-jp.json https://raw.githubusercontent.com/bip32JP/bip32JP.github.io/5a43706289c55473c120e552244f6de348d0035b/test_JP_BIP39.json
+```
+
+Results: `results/results-7ae644d.json`; report `RESULTS-7ae644d.md`; notes for the author in `SPEC_NOTES.md`.
 
 ## Limits
 
-* Only the input named by each vector's `input_index` is validated, as the file intends.
+* Only the input named by each vector's `input_index` is validated, as the file intends. `RESULTS-7ae644d.md` lists
+  what the other inputs would give.
 * Deserialization follows Bitcoin Core's rules that matter here (canonical compact sizes,
   no superfluous witness, no trailing bytes); it is not a full node.
-* The mnemonic to key-generation-seed step of the derivation vectors is not checked: the BIP
-  describes it as "SLIP-10-style" without the details needed to implement it from the text.
-  Zaenus reports an independent check of it in `docs/research/pqhd-independent-check.md`.
+* At `a6890b5` the mnemonic to key-generation-seed step could not be implemented from the text and was not checked
+  (`RESULTS.md`). The text at `7ae644d` specifies it and it is checked in `RESULTS-7ae644d.md`.
 * Standardness is checked only against the BIP's own "Relay policy" section.
+* Only native witness v3 outputs are validated. The text says P2SH-wrapped v3 programs stay unencumbered; that is
+  not modelled, and the file has no vector for it.
+* The ML-DSA libraries decide whether a signature decodes (FIPS 204 `sigDecode`); the checker does not re-implement
+  the decoder. It does parse the hint section itself to say what spends 33 and 34 changed.
 
 ## Licence
 
-MIT. The files in `upstream/` are Zaenus's (MIT); the files in `reference/` are from
-`bitcoin/bips` under their own licences.
+MIT. The files in `upstream/` are Zaenus's (MIT); the files in `reference/` are from `bitcoin/bips` under their own
+licences, except `reference/bip39-vectors.json`, which is from trezor/python-mnemonic (MIT, licence text in
+`reference/python-mnemonic-LICENSE`).

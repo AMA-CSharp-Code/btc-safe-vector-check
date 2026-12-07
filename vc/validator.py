@@ -3,6 +3,11 @@
 
 The reference implementation (src/safe_btc/*) was not read.
 
+2026-12-07: re-read against the clarified text at 7ae644d (rule order stated; rule 2 "whatever the witness"; rule 3
+"non-empty and starts with 0x50"; rule 7.1 "the stack remaining after rule 3"; rule 7.4 sigDecode). The code below
+already did each of these, so nothing but this note changed. Rule 7.1 names two conditions without an order; this
+code checks the stack shape (7.1a) before the public key length (7.1b).
+
 validate_input() returns a Result with:
   ok        True (valid) / False (invalid)
   rule      the BIP rule that decided the outcome, e.g. "5b" or "7.4"
