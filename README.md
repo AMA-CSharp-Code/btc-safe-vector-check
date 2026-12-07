@@ -1,0 +1,66 @@
+# btc-safe vector check
+
+Independent checks of the test vectors for the draft BIP "Witness Version 3: ML-DSA-65
+Post-Quantum Outputs" (`Zaenus/btc-safe`, `docs/bip/0001-test-vectors.json` at commit
+`a6890b5429c5564067cf8fc9deb14b047463e61c`), done for
+[Zaenus/btc-safe#2](https://github.com/Zaenus/btc-safe/issues/2).
+
+## What is checked
+
+| Section | Content |
+|---|---|
+| A | Both keys: public key from seed in three ML-DSA libraries, `PQKeyCommit` commitment, scriptPubKey, bech32m addresses for mainnet, testnet (= signet) and regtest; rejection of the bech32 (non-m) form; the three derivation vectors from key-generation seed to key and address |
+| B | All 32 spends: valid/invalid, standard, upgrade hook, and the BIP rule that decides each one, compared with the file's `error` field |
+| C | Isolation: for each invalid spend, the single defect is identified and, where possible, undone, and the spend checked again |
+| D | Malleability: third-party re-encodings of a valid spend; non-canonical ML-DSA hint encodings; every single-bit flip of one signature in each library |
+| E | The arithmetic behind the BIP's size and capacity statements |
+
+## How it was written
+
+* **From the BIP text alone.** The spending rules (`vc/validator.py`) follow rules 1 to 7 of
+  `docs/bip/0001-pq-address-format.md` at `a6890b5` (copy in `upstream/`). The reference
+  implementation (`src/safe_btc/`) was not read. The BIP-341 signature message
+  (`vc/bip341.py`) is written from BIP-341; bech32m (`vc/bech32m.py`) from BIP-173 and BIP-350.
+* **Checked against external references first.** `selftest.py` runs the components against
+  the official BIP-341 wallet vectors and the BIP-350 lists (`reference/`, from
+  `bitcoin/bips` at the commit in `reference/bitcoin-bips-commit.txt`), and against the
+  BIP's own 24 sighash vectors.
+* **Three ML-DSA-65 implementations** (`vc/backends.py`):
+  * pq-crystals reference C at `d35ba3fe5449bee3e6d43e1f296c3ca818bd36be`, built for
+    `DILITHIUM_MODE=3`, through a small shim (`native/pqc_shim.c`) that exposes FIPS 204
+    pure verification with a context string, and key generation from a fixed seed;
+  * OpenSSL 3.5.4, its own ML-DSA implementation, through the command line;
+  * dilithium-py 1.4.0, the library that produced the vectors' signatures. It is run as a
+    control only and is **not** an independent check. A verdict requires pq-crystals and
+    OpenSSL to agree; a disagreement stops the run.
+
+## Run
+
+Requirements: Python 3.11+, gcc, OpenSSL 3.5 or later on `PATH`, `pip install dilithium-py==1.4.0`.
+
+```
+git clone https://github.com/pq-crystals/dilithium third_party/dilithium
+git -C third_party/dilithium checkout d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+./build.sh            # or the gcc line in it; on Windows (MinGW) it produces build/pqcrystals_mldsa65.dll
+python -I selftest.py
+python -I run_checks.py --sweep      # --sweep adds the bit-flip sweep (about 15 minutes)
+```
+
+`run_checks.py` refuses to run unless `upstream/0001-test-vectors.json` has SHA-256
+`5828c6bdc960ffca13a24598a5058333fd8733eb1867a796a136746c531652ff`. Results go to
+`results/results.json`; the written report is `RESULTS.md`.
+
+## Limits
+
+* Only the input named by each vector's `input_index` is validated, as the file intends.
+* Deserialization follows Bitcoin Core's rules that matter here (canonical compact sizes,
+  no superfluous witness, no trailing bytes); it is not a full node.
+* The mnemonic to key-generation-seed step of the derivation vectors is not checked: the BIP
+  describes it as "SLIP-10-style" without the details needed to implement it from the text.
+  Zaenus reports an independent check of it in `docs/research/pqhd-independent-check.md`.
+* Standardness is checked only against the BIP's own "Relay policy" section.
+
+## Licence
+
+MIT. The files in `upstream/` are Zaenus's (MIT); the files in `reference/` are from
+`bitcoin/bips` under their own licences.

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+upstream/** -text
+reference/** -text
+results/** -text
+*.json -text
