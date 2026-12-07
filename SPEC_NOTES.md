@@ -133,3 +133,18 @@ Met while checking PR #8. It changes no result.
     sense that nothing else in the spend is defective. If completeness is wanted, a third form signed over the
     message without `sha_outputs` would close the column; a sentence saying which computation 43 to 45 use would
     serve as well. Neither is needed for the vectors to be correct.
+
+## Closed (2026-12-07)
+
+Note 14 is closed by [Zaenus/btc-safe#9](https://github.com/Zaenus/btc-safe/pull/9) (merge `17e6e67`): the text now
+says which message spends 43 to 45 are signed over (BIP-341's field rules applied to the byte, `sha_outputs`
+included), that BIP-341 defines no SigMsg for undefined hash types, and that the structure of Bitcoin Core's
+`SignatureHashSchnorr` would leave `sha_outputs` out. The credit paragraph records the check of `3ff771f`.
+
+At `17e6e67` the vector file is byte for byte the file checked at `3ff771f` (SHA-256
+`32ff71ea932c459bb83b3eeba61d7477040db8483cc0b7edbbc9ad459728eb3e`), so `RESULTS-3ff771f.md` is the result for the
+final file. Only the text differs; a copy is in `upstream/17e6e67/` (SHA-256
+`d2d64b4c8cec4ef1243a168bd43bfeef18df1eca28acc8ae1a986e83d714f955`). The issue
+([Zaenus/btc-safe#2](https://github.com/Zaenus/btc-safe/issues/2)) was closed by the author on 2026-12-07.
+
+All notes, 1 to 14: closed, or left as notes by agreement (12). Nothing is open.

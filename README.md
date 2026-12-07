@@ -13,6 +13,9 @@ The file was checked three times, as it changed in response to the notes in `SPE
 | `7ae644d` (PR #7) | 43, and 5 invalid addresses | `check_7ae644d.py` | `RESULTS-7ae644d.md` |
 | `3ff771f` (PR #8) | 46 | `check_3ff771f.py` | `RESULTS-3ff771f.md` |
 
+The file at `3ff771f` is the final one: the author's last change (`17e6e67`, PR #9) altered only the text, and the
+vector file there has the same SHA-256. The issue was closed on 2026-12-07 with every note in `SPEC_NOTES.md` settled.
+
 The sections below describe the first round in full; the later rounds are under "Run".
 
 ## What is checked
