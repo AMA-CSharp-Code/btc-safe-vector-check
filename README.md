@@ -50,6 +50,22 @@ python -I run_checks.py --sweep      # --sweep adds the bit-flip sweep (about 15
 `5828c6bdc960ffca13a24598a5058333fd8733eb1867a796a136746c531652ff`. Results go to
 `results/results.json`; the written report is `RESULTS.md`.
 
+### After PR #7 (merge `7ae644d`, 2026-12-07)
+
+The spec notes and gap vectors led to [Zaenus/btc-safe#7](https://github.com/Zaenus/btc-safe/pull/7): the text
+clarifications, spends 32 to 42, an `invalid_addresses` section, and a fully specified key derivation. Copies of the
+text and the vectors at that commit are in `upstream/7ae644d/`.
+
+```
+python -I check_7ae644d.py
+```
+
+refuses to run unless the vector file has SHA-256 `68789044cf128c90d3dbd14fff891344a68ac22681ce9bf6ab583bc34877192e`,
+checks that everything from `a6890b5` is unchanged, runs all 43 spends through the same validator and libraries, checks
+what each new invalid spend's description claims (e.g. spend 38 verifies under the empty context, spend 39 over the
+BIP-341 TapSighash), the invalid addresses, and the derivation from mnemonic to address as the clarified text gives it.
+Results: `results/results-7ae644d.json`; report `RESULTS-7ae644d.md`.
+
 ## Limits
 
 * Only the input named by each vector's `input_index` is validated, as the file intends.
