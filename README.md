@@ -155,6 +155,6 @@ Results: `results/results-3ff771f.json`; report `RESULTS-3ff771f.md`.
 
 ## Licence
 
-MIT. The files in `upstream/` are Zaenus's (MIT); the files in `reference/` are from `bitcoin/bips` under their own
+MIT for this repository's own code and reports; see `LICENSE`. The files in `upstream/` are Zaenus's (MIT); the files in `reference/` are from `bitcoin/bips` under their own
 licences, except `reference/bip39-vectors.json`, which is from trezor/python-mnemonic (MIT, licence text in
 `reference/python-mnemonic-LICENSE`).
